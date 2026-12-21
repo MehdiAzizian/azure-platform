@@ -1,0 +1,66 @@
+# Project Log
+
+A small link shortener (Python) on a platform built by hand on Azure:
+Bicep, Terraform, Ansible on Rocky Linux, kubeadm, Azure DevOps + Argo CD (GitOps), monitoring, backups, and AKS for comparison.
+
+Status: ⬜ not started · 🟡 in progress · ✅ done
+
+## Steps
+
+| # | Step | Status |
+|---|---|---|
+| 0 | Repo: git, GitHub, .gitignore, gitleaks | ⬜ |
+| 1 | **Azure account & governance** | ⬜ |
+| 1.1 | Free account → Pay-As-You-Go, MFA, budget alert, Advisor | ⬜ |
+| 1.2 | Management group, resource groups, tags | ⬜ |
+| 1.3 | Azure Policy: allowed regions, VM sizes, required tags | ⬜ |
+| 1.4 | Azure DevOps org + free-agents request | ⬜ |
+| 2 | **Entra ID & RBAC** | ⬜ |
+| 2.1 | Users, groups, properties, 1 guest user | ⬜ |
+| 2.2 | Roles at different scopes, check access | ⬜ |
+| 3 | **App** | ⬜ |
+| 3.1 | Python API + PostgreSQL + OpenTelemetry | ⬜ |
+| 3.2 | Docker image: multi-stage, small, non-root | ⬜ |
+| 4 | **Terraform state storage (Bicep)** | ⬜ |
+| 4.1 | Storage account by hand, then Bicep | ⬜ |
+| 4.2 | Protect it: redundancy, versioning, soft delete, firewall, lock | ⬜ |
+| 4.3 | Export as ARM / convert to Bicep | ⬜ |
+| 5 | **Terraform: network + VMs** | ⬜ |
+| 5.1 | VNet, subnets, NSGs + ASGs, public IPs | ⬜ |
+| 5.2 | 3 Rocky VMs: sizes, disks, zones, encryption at host | ⬜ |
+| 5.3 | SSH only from my IP; try free Bastion | ⬜ |
+| 6 | **Ansible + Linux** | ⬜ |
+| 6.1 | Users, SSH hardening, firewall, updates | ⬜ |
+| 6.2 | Kernel settings + container runtime | ⬜ |
+| 7 | **Azure Monitor for VMs** | ⬜ |
+| 8 | **kubeadm cluster**: 1 control plane + 2 workers, Calico | ⬜ |
+| 9 | **Traffic in**: Load Balancer → Gateway API → cert-manager → Azure DNS | ⬜ |
+| 10 | **Secrets**: Managed Identity → Key Vault → External Secrets | ⬜ |
+| 11 | **Kubernetes basics**: storage, HPA, dev + prod | ⬜ |
+| 12 | **CI**: Azure DevOps: test, build, Trivy, push to ACR | ⬜ |
+| 13 | **CD**: Helm + Argo CD | ⬜ |
+| 14 | **App monitoring**: metrics, logs, traces, 1 SLO | ⬜ |
+| 15 | **Backups** | ⬜ |
+| 15.1 | Velero → Blob | ⬜ |
+| 15.2 | Azure Backup + restore test | ⬜ |
+| 15.3 | Site Recovery: test failover | ⬜ |
+| 16 | **Operations**: load test, break 3 things, postmortems | ⬜ |
+| 17 | **Same image, 4 Azure ways** | ⬜ |
+| 17.1 | Container Instances | ⬜ |
+| 17.2 | Container Apps | ⬜ |
+| 17.3 | App Service | ⬜ |
+| 17.4 | AKS + Helm + Argo CD | ⬜ |
+| 17.5 | Self-built vs managed (half page) | ⬜ |
+| 18 | **Finish**: README, diagram, delete everything | ⬜ |
+
+## Diary
+
+<!-- New entries at the bottom:
+### YYYY-MM-DD: Step X.Y
+- Did:
+- Problem:
+- Fix:
+-->
+
+### 2026-12-20: Planning
+- Did: agreed the plan, steps and files.

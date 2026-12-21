@@ -1,0 +1,34 @@
+# Private
+CLAUDE.md
+NOTES.md
+.claude/settings.local.json
+
+# Secrets
+.env
+*.env
+*.pem
+*.key
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
+
+# Kubernetes
+kubeconfig
+*.kubeconfig
+
+# Ansible
+*.retry
+
+# Python
+__pycache__/
+.venv/
+
+# Mac
+.DS_Store
