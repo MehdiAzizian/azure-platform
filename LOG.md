@@ -9,7 +9,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 
 | # | Step | Status |
 |---|---|---|
-| 0 | Repo: git, GitHub, .gitignore, gitleaks | ⬜ |
+| 0 | Repo: git, GitHub, .gitignore, gitleaks | ✅ |
 | 1 | **Azure account & governance** | ⬜ |
 | 1.1 | Free account → Pay-As-You-Go, MFA, budget alert, Advisor | ⬜ |
 | 1.2 | Management group, resource groups, tags | ⬜ |
@@ -64,3 +64,8 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 
 ### 2026-12-20: Planning
 - Did: agreed the plan, steps and files.
+
+### 2026-12-21: Step 0
+- Did: git init, first commit, public GitHub repo with gh (azure-platform), gitleaks scan + pre-commit hook.
+- Problem: none.
+- Fix: -
