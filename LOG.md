@@ -67,5 +67,3 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 
 ### 2026-12-21: Step 0
 - Did: git init, first commit, public GitHub repo with gh (azure-platform), gitleaks scan + pre-commit hook.
-- Problem: none.
-- Fix: -
