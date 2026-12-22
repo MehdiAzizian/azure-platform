@@ -12,7 +12,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 | 0 | Repo: git, GitHub, .gitignore, gitleaks | ✅ |
 | 1 | **Azure account & governance** | ⬜ |
 | 1.1 | Free account → Pay-As-You-Go, MFA, budget alert, Advisor | ✅ |
-| 1.2 | Management group, resource groups, tags | ⬜ |
+| 1.2 | Management group, resource groups, tags | ✅ |
 | 1.3 | Azure Policy: allowed regions, VM sizes, required tags | ⬜ |
 | 1.4 | Azure DevOps org + free-agents request | ⬜ |
 | 2 | **Entra ID & RBAC** | ⬜ |
@@ -70,3 +70,6 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 
 ### 2026-12-21: Step 1.1
 - Did: Azure account → Pay-As-You-Go, MFA, €10 budget (alerts 50/100% actual, 100% forecast), Advisor, az CLI login.
+
+### 2026-12-22: Step 1.2
+- Did: management group `mg-platform` with the subscription inside, resource group `rg-tfstate` (Sweden Central), tags `project` and `env`.
