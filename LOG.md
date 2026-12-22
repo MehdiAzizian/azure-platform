@@ -13,7 +13,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 | 1 | **Azure account & governance** | ⬜ |
 | 1.1 | Free account → Pay-As-You-Go, MFA, budget alert, Advisor | ✅ |
 | 1.2 | Management group, resource groups, tags | ✅ |
-| 1.3 | Azure Policy: allowed regions, VM sizes, required tags | ⬜ |
+| 1.3 | Azure Policy: allowed regions, VM sizes, required tags | ✅ |
 | 1.4 | Azure DevOps org + free-agents request | ⬜ |
 | 2 | **Entra ID & RBAC** | ⬜ |
 | 2.1 | Users, groups, properties, 1 guest user | ⬜ |
@@ -73,3 +73,6 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 
 ### 2026-12-22: Step 1.2
 - Did: management group `mg-platform` with the subscription inside, resource group `rg-tfstate` (Sweden Central), tags `project` and `env`.
+
+### 2026-12-22: Step 1.3
+- Did: 3 Azure Policies on `mg-platform`: allowed region (Sweden Central), required `project` tag on resource groups, allowed VM sizes (small B-series). Region and tag rules tested: Azure denied both.
