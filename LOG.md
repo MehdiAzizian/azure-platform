@@ -21,8 +21,8 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 | 3 | **App** | ✅ |
 | 3.1 | Python API + PostgreSQL + OpenTelemetry | ✅ |
 | 3.2 | Docker image: multi-stage, small, non-root | ✅ |
-| 4 | **Terraform state storage (Bicep)** | ⬜ |
-| 4.1 | Storage account by hand, then Bicep | ⬜ |
+| 4 | **Terraform state storage (Bicep)** | 🟡 |
+| 4.1 | Storage account by hand, then Bicep | ✅ |
 | 4.2 | Protect it: redundancy, versioning, soft delete, firewall, lock | ⬜ |
 | 4.3 | Export as ARM / convert to Bicep | ⬜ |
 | 5 | **Terraform: network + VMs** | ⬜ |
@@ -91,3 +91,6 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 
 ### 2026-12-23: Step 3.2
 - Did: multi-stage, non-root Docker image. App and PostgreSQL run locally in containers, tested with the database stopped.
+
+### 2026-12-23: Step 4.1
+- Did: storage account and `tfstate` container for Terraform state, first in the Portal, then as Bicep (`what-if`, then deploy).
