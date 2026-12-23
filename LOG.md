@@ -18,9 +18,9 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 | 2 | **Entra ID & RBAC** | ✅ |
 | 2.1 | Users, groups, properties, 1 guest user | ✅ |
 | 2.2 | Roles at different scopes, check access | ✅ |
-| 3 | **App** | ⬜ |
-| 3.1 | Python API + PostgreSQL + OpenTelemetry | ⬜ |
-| 3.2 | Docker image: multi-stage, small, non-root | ⬜ |
+| 3 | **App** | ✅ |
+| 3.1 | Python API + PostgreSQL + OpenTelemetry | ✅ |
+| 3.2 | Docker image: multi-stage, small, non-root | ✅ |
 | 4 | **Terraform state storage (Bicep)** | ⬜ |
 | 4.1 | Storage account by hand, then Bicep | ⬜ |
 | 4.2 | Protect it: redundancy, versioning, soft delete, firewall, lock | ⬜ |
@@ -85,3 +85,9 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 
 ### 2026-12-23: Step 2.2
 - Did: Reader for `grp-dev` on `rg-tfstate`, Cost Management Reader on the subscription, inheritance confirmed with Check access.
+
+### 2026-12-23: Step 3.1
+- Did: link shortener API (FastAPI + PostgreSQL), 4 tests passing, OpenTelemetry traces for the API and the database.
+
+### 2026-12-23: Step 3.2
+- Did: multi-stage, non-root Docker image. App and PostgreSQL run locally in containers, tested with the database stopped.
