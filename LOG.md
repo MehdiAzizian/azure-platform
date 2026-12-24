@@ -25,8 +25,8 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 | 4.1 | Storage account by hand, then Bicep | ✅ |
 | 4.2 | Protect it: redundancy, versioning, soft delete, firewall, lock | ✅ |
 | 4.3 | Export as ARM / convert to Bicep | ✅ |
-| 5 | **Terraform: network + VMs** | ⬜ |
-| 5.1 | VNet, subnets, NSGs + ASGs, public IPs | ⬜ |
+| 5 | **Terraform: network + VMs** | 🟡 |
+| 5.1 | VNet, subnets, NSGs + ASGs, public IPs | ✅ |
 | 5.2 | 3 Rocky VMs: sizes, disks, zones, encryption at host | ⬜ |
 | 5.3 | SSH only from my IP; try free Bastion | ⬜ |
 | 6 | **Ansible + Linux** | ⬜ |
@@ -100,3 +100,8 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 
 ### 2026-12-24: Step 4.3
 - Did: exported the resource group as an ARM template, converted it to Bicep, and previewed a change to an ARM template with `what-if`.
+
+### 2026-12-24: Step 5.1
+- Did: VNet, subnet, NSG, ASG and public IP by hand, then the network in Terraform with its state in Azure Storage (Entra ID login, no keys). SSH and the Kubernetes API open only to my IP.
+- Problem: `terraform init` failed with 403, although I am Owner.
+- Fix: Owner does not include data access. Added the Storage Blob Data Contributor role.
