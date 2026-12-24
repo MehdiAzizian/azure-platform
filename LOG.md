@@ -21,10 +21,10 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 | 3 | **App** | ✅ |
 | 3.1 | Python API + PostgreSQL + OpenTelemetry | ✅ |
 | 3.2 | Docker image: multi-stage, small, non-root | ✅ |
-| 4 | **Terraform state storage (Bicep)** | 🟡 |
+| 4 | **Terraform state storage (Bicep)** | ✅ |
 | 4.1 | Storage account by hand, then Bicep | ✅ |
 | 4.2 | Protect it: redundancy, versioning, soft delete, firewall, lock | ✅ |
-| 4.3 | Export as ARM / convert to Bicep | ⬜ |
+| 4.3 | Export as ARM / convert to Bicep | ✅ |
 | 5 | **Terraform: network + VMs** | ⬜ |
 | 5.1 | VNet, subnets, NSGs + ASGs, public IPs | ⬜ |
 | 5.2 | 3 Rocky VMs: sizes, disks, zones, encryption at host | ⬜ |
@@ -97,3 +97,6 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 
 ### 2026-12-24: Step 4.2
 - Did: protected the state storage with versioning, 7-day soft delete, a firewall (only my IP) and a Delete lock, all in Bicep. Lock tested: Azure refused the delete. Redundancy stays LRS (cheapest).
+
+### 2026-12-24: Step 4.3
+- Did: exported the resource group as an ARM template, converted it to Bicep, and previewed a change to an ARM template with `what-if`.
