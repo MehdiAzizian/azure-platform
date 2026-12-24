@@ -23,7 +23,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 | 3.2 | Docker image: multi-stage, small, non-root | ✅ |
 | 4 | **Terraform state storage (Bicep)** | 🟡 |
 | 4.1 | Storage account by hand, then Bicep | ✅ |
-| 4.2 | Protect it: redundancy, versioning, soft delete, firewall, lock | ⬜ |
+| 4.2 | Protect it: redundancy, versioning, soft delete, firewall, lock | ✅ |
 | 4.3 | Export as ARM / convert to Bicep | ⬜ |
 | 5 | **Terraform: network + VMs** | ⬜ |
 | 5.1 | VNet, subnets, NSGs + ASGs, public IPs | ⬜ |
@@ -94,3 +94,6 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 
 ### 2026-12-23: Step 4.1
 - Did: storage account and `tfstate` container for Terraform state, first in the Portal, then as Bicep (`what-if`, then deploy).
+
+### 2026-12-24: Step 4.2
+- Did: protected the state storage with versioning, 7-day soft delete, a firewall (only my IP) and a Delete lock, all in Bicep. Lock tested: Azure refused the delete. Redundancy stays LRS (cheapest).
