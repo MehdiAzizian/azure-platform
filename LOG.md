@@ -25,10 +25,10 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 | 4.1 | Storage account by hand, then Bicep | ✅ |
 | 4.2 | Protect it: redundancy, versioning, soft delete, firewall, lock | ✅ |
 | 4.3 | Export as ARM / convert to Bicep | ✅ |
-| 5 | **Terraform: network + VMs** | 🟡 |
+| 5 | **Terraform: network + VMs** | ✅ |
 | 5.1 | VNet, subnets, NSGs + ASGs, public IPs | ✅ |
 | 5.2 | 3 Rocky VMs: sizes, disks, zones, encryption at host | ✅ |
-| 5.3 | SSH only from my IP; try free Bastion | ⬜ |
+| 5.3 | SSH only from my IP; try free Bastion | ✅ |
 | 6 | **Ansible + Linux** | ⬜ |
 | 6.1 | Users, SSH hardening, firewall, updates | ⬜ |
 | 6.2 | Kernel settings + container runtime | ⬜ |
@@ -112,3 +112,6 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 - Fix: compared the sizes by quota, zones and price, and moved to Standard_D2as_v6. Added it to the allowed-sizes policy.
 - Problem: SSH timed out the next day.
 - Fix: my public IP had changed. Updated the storage firewall (Bicep) and the NSG rule (Terraform).
+
+### 2026-12-25: Step 5.3
+- Did: checked the effective security rules on the VMs. SSH is open only to my IP, and the Kubernetes API rule applies only to the control VM (ASG). Connected once through Azure Bastion (Developer) from the browser, then deleted it.
