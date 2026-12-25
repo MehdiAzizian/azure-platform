@@ -84,3 +84,90 @@ resource "azurerm_subnet_network_security_group_association" "nodes" {
   subnet_id                 = azurerm_subnet.nodes.id
   network_security_group_id = azurerm_network_security_group.nodes.id
 }
+
+# --- 3 Rocky Linux VMs ---
+
+locals {
+  # name = availability zone
+  vms = {
+    "vm-control"  = "1"
+    "vm-worker-1" = "2"
+    "vm-worker-2" = "3"
+  }
+}
+
+# One public IP per VM
+resource "azurerm_public_ip" "vm" {
+  for_each            = local.vms
+  name                = "pip-${each.key}"
+  resource_group_name = azurerm_resource_group.platform.name
+  location            = azurerm_resource_group.platform.location
+  allocation_method   = "Static"
+  sku                 = "Standard"
+  zones               = [each.value]
+}
+
+# One network card (NIC) per VM: connects it to the subnet and its public IP
+resource "azurerm_network_interface" "vm" {
+  for_each            = local.vms
+  name                = "nic-${each.key}"
+  resource_group_name = azurerm_resource_group.platform.name
+  location            = azurerm_resource_group.platform.location
+
+  ip_configuration {
+    name                          = "main"
+    subnet_id                     = azurerm_subnet.nodes.id
+    private_ip_address_allocation = "Dynamic"
+    public_ip_address_id          = azurerm_public_ip.vm[each.key].id
+  }
+}
+
+# Put the control VM in asg-control, so the Kubernetes API rule (6443) applies to it
+resource "azurerm_network_interface_application_security_group_association" "control" {
+  network_interface_id          = azurerm_network_interface.vm["vm-control"].id
+  application_security_group_id = azurerm_application_security_group.control.id
+}
+
+resource "azurerm_linux_virtual_machine" "vm" {
+  for_each                   = local.vms
+  name                       = each.key
+  resource_group_name        = azurerm_resource_group.platform.name
+  location                   = azurerm_resource_group.platform.location
+  zone                       = each.value
+  size                       = "Standard_D2as_v6"
+  admin_username             = "rocky"
+  network_interface_ids      = [azurerm_network_interface.vm[each.key].id]
+  encryption_at_host_enabled = true
+  secure_boot_enabled        = true
+  vtpm_enabled               = true
+
+  # Public key only: the private key stays on my Mac
+  admin_ssh_key {
+    username   = "rocky"
+    public_key = file("~/.ssh/azu_key.pub")
+  }
+
+  os_disk {
+    caching              = "ReadWrite"
+    storage_account_type = "StandardSSD_LRS"
+    disk_size_gb         = 64
+  }
+
+  source_image_reference {
+    publisher = "resf"
+    offer     = "rockylinux-x86_64"
+    sku       = "9-base"
+    version   = "9.9.20261112"
+  }
+
+  # Needed for Marketplace images
+  plan {
+    publisher = "resf"
+    product   = "rockylinux-x86_64"
+    name      = "9-base"
+  }
+}
+
+output "public_ips" {
+  value = { for name, ip in azurerm_public_ip.vm : name => ip.ip_address }
+}

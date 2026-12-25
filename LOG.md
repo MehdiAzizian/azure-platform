@@ -27,7 +27,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 | 4.3 | Export as ARM / convert to Bicep | ✅ |
 | 5 | **Terraform: network + VMs** | 🟡 |
 | 5.1 | VNet, subnets, NSGs + ASGs, public IPs | ✅ |
-| 5.2 | 3 Rocky VMs: sizes, disks, zones, encryption at host | ⬜ |
+| 5.2 | 3 Rocky VMs: sizes, disks, zones, encryption at host | ✅ |
 | 5.3 | SSH only from my IP; try free Bastion | ⬜ |
 | 6 | **Ansible + Linux** | ⬜ |
 | 6.1 | Users, SSH hardening, firewall, updates | ⬜ |
@@ -105,3 +105,10 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 - Did: VNet, subnet, NSG, ASG and public IP by hand, then the network in Terraform with its state in Azure Storage (Entra ID login, no keys). SSH and the Kubernetes API open only to my IP.
 - Problem: `terraform init` failed with 403, although I am Owner.
 - Fix: Owner does not include data access. Added the Storage Blob Data Contributor role.
+
+### 2026-12-25: Step 5.2
+- Did: 1 test VM by hand, then 3 Rocky Linux 9 VMs in Terraform: one per availability zone, encryption at host, SSH key login only.
+- Problem: the CPU quota for the planned VM size (Bsv2) was 0, and the automatic increase was refused.
+- Fix: compared the sizes by quota, zones and price, and moved to Standard_D2as_v6. Added it to the allowed-sizes policy.
+- Problem: SSH timed out the next day.
+- Fix: my public IP had changed. Updated the storage firewall (Bicep) and the NSG rule (Terraform).
