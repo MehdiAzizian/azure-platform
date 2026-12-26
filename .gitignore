@@ -32,3 +32,7 @@ __pycache__/
 
 # Mac
 .DS_Store
+
+ansible/inventory.ini
+
+ansible/inventory.ini

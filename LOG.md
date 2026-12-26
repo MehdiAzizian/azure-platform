@@ -29,8 +29,8 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 | 5.1 | VNet, subnets, NSGs + ASGs, public IPs | ✅ |
 | 5.2 | 3 Rocky VMs: sizes, disks, zones, encryption at host | ✅ |
 | 5.3 | SSH only from my IP; try free Bastion | ✅ |
-| 6 | **Ansible + Linux** | ⬜ |
-| 6.1 | Users, SSH hardening, firewall, updates | ⬜ |
+| 6 | **Ansible + Linux** | 🟡 |
+| 6.1 | Users, SSH hardening, firewall, updates | ✅ |
 | 6.2 | Kernel settings + container runtime | ⬜ |
 | 7 | **Azure Monitor for VMs** | ⬜ |
 | 8 | **kubeadm cluster**: 1 control plane + 2 workers, Calico | ⬜ |
@@ -115,3 +115,6 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 
 ### 2026-12-25: Step 5.3
 - Did: checked the effective security rules on the VMs. SSH is open only to my IP, and the Kubernetes API rule applies only to the control VM (ASG). Connected once through Azure Bastion (Developer) from the browser, then deleted it.
+
+### 2026-12-26: Step 6.1
+- Did: first Ansible playbook for the 3 Rocky VMs: updates, admin user `ops` with SSH key and sudo, root login over SSH blocked. Tried `firewalld` by hand, then turned it off because it can conflict with Calico. The NSG stays the firewall.

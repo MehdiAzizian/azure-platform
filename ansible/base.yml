@@ -1,0 +1,46 @@
+- name: Base setup
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install all updates
+      ansible.builtin.dnf:
+        name: "*"
+        state: latest
+      register: updates
+
+    - name: Reboot if something was updated
+      ansible.builtin.reboot:
+      when: updates.changed
+
+    - name: Create the ops user as admin
+      ansible.builtin.user:
+        name: ops
+        groups: wheel
+        append: true
+
+    - name: Add my public key for ops
+      ansible.posix.authorized_key:
+        user: ops
+        key: "{{ lookup('file', '~/.ssh/azu_key.pub') }}"
+
+    - name: Let ops use sudo without a password
+      ansible.builtin.copy:
+        content: "ops ALL=(ALL) NOPASSWD: ALL\n"
+        dest: /etc/sudoers.d/ops
+        mode: "0440"
+        validate: visudo -cf %s
+
+    - name: Block root login over SSH
+      ansible.builtin.copy:
+        content: "PermitRootLogin no\n"
+        dest: /etc/ssh/sshd_config.d/00-hardening.conf
+        mode: "0600"
+        validate: /usr/sbin/sshd -t -f %s
+      register: ssh_rule
+
+    - name: Reload sshd if the rule changed
+      ansible.builtin.systemd_service:
+        name: sshd
+        state: reloaded
+      when: ssh_rule.changed
