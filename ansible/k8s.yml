@@ -1,0 +1,55 @@
+- name: Prepare Linux for Kubernetes
+  hosts: all
+  become: true
+
+  tasks:
+    # Kernel: let container traffic pass through the VM
+    - name: Turn on ip_forward
+      ansible.posix.sysctl:
+        name: net.ipv4.ip_forward
+        value: "1"
+        sysctl_file: /etc/sysctl.d/k8s.conf
+        sysctl_set: true
+
+    # Kubernetes does not start if swap is on
+    - name: Check that swap is off
+      ansible.builtin.assert:
+        that: ansible_facts.swaptotal_mb == 0
+        fail_msg: "Swap is on. Turn it off first."
+
+    # containerd: the program that runs the containers
+    - name: Add the Docker repo
+      ansible.builtin.get_url:
+        url: https://download.docker.com/linux/centos/docker-ce.repo
+        dest: /etc/yum.repos.d/docker-ce.repo
+        mode: "0644"
+
+    - name: Install containerd
+      ansible.builtin.dnf:
+        name: containerd.io
+        state: present
+
+    # Settings: cri on (default file), systemd manages the CPU and RAM limits
+    - name: Get the default containerd settings
+      ansible.builtin.command: containerd config default
+      register: default_config
+      changed_when: false
+
+    - name: Write the containerd settings
+      ansible.builtin.copy:
+        content: "{{ default_config.stdout | replace('SystemdCgroup = false', 'SystemdCgroup = true') }}\n"
+        dest: /etc/containerd/config.toml
+        mode: "0644"
+      register: containerd_config
+
+    - name: Start containerd now and at boot
+      ansible.builtin.systemd_service:
+        name: containerd
+        state: started
+        enabled: true
+
+    - name: Restart containerd if the settings changed
+      ansible.builtin.systemd_service:
+        name: containerd
+        state: restarted
+      when: containerd_config.changed
