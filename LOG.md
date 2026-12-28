@@ -32,7 +32,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 | 6 | **Ansible + Linux** | ✅ |
 | 6.1 | Users, SSH hardening, firewall, updates | ✅ |
 | 6.2 | Kernel settings + container runtime | ✅ |
-| 7 | **Azure Monitor for VMs** | ⬜ |
+| 7 | **Azure Monitor for VMs** | ✅ |
 | 8 | **kubeadm cluster**: 1 control plane + 2 workers, Calico | ⬜ |
 | 9 | **Traffic in**: Load Balancer → Gateway API → cert-manager → Azure DNS | ⬜ |
 | 10 | **Secrets**: Managed Identity → Key Vault → External Secrets | ⬜ |
@@ -121,3 +121,8 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 
 ### 2026-12-26: Step 6.2
 - Did: prepared the 3 VMs for Kubernetes, by hand on one VM, then with an Ansible playbook on all 3: IP forwarding on, swap checked (off), containerd installed with CRI on and systemd as the cgroup manager.
+
+### 2026-12-28: Step 7
+- Did: Azure Monitor for the VMs: CPU metrics, an alert with email (tested with real CPU load), Linux logs from the control VM in Log Analytics, searched with KQL. Checked with Network Watcher that the NSG blocks SSH from unknown IPs.
+- Problem: creating the action group and Network Watcher failed.
+- Fix: my own Azure Policies blocked them (region and required tag). Used the Global region and created the resource group with the tag.
