@@ -140,7 +140,9 @@ resource "azurerm_linux_virtual_machine" "vm" {
   encryption_at_host_enabled = true
   secure_boot_enabled        = true
   vtpm_enabled               = true
-
+  identity {
+    type = "SystemAssigned"
+  }
   # Public key only: the private key stays on my Mac
   admin_ssh_key {
     username   = "rocky"

@@ -33,7 +33,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 | 6.1 | Users, SSH hardening, firewall, updates | ✅ |
 | 6.2 | Kernel settings + container runtime | ✅ |
 | 7 | **Azure Monitor for VMs** | ✅ |
-| 8 | **kubeadm cluster**: 1 control plane + 2 workers, Calico | ⬜ |
+| 8 | **kubeadm cluster**: 1 control plane + 2 workers, Calico | ✅ |
 | 9 | **Traffic in**: Load Balancer → Gateway API → cert-manager → Azure DNS | ⬜ |
 | 10 | **Secrets**: Managed Identity → Key Vault → External Secrets | ⬜ |
 | 11 | **Kubernetes basics**: storage, HPA, dev + prod | ⬜ |
@@ -126,3 +126,8 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 - Did: Azure Monitor for the VMs: CPU metrics, an alert with email (tested with real CPU load), Linux logs from the control VM in Log Analytics, searched with KQL. Checked with Network Watcher that the NSG blocks SSH from unknown IPs.
 - Problem: creating the action group and Network Watcher failed.
 - Fix: my own Azure Policies blocked them (region and required tag). Used the Global region and created the resource group with the tag.
+
+### 2026-12-29: Step 8
+- Did: Kubernetes 1.37 cluster with kubeadm: 1 control plane and 2 workers, Calico network (VXLAN, because Azure blocks IP-in-IP). Tested with 2 nginx pods, one on each worker: network between nodes works, and a deleted pod was replaced automatically. Join tokens deleted.
+- Problem: Terraform wanted to remove the VM identity that the Azure Monitor agent needs (drift).
+- Fix: added the identity to the Terraform code.
