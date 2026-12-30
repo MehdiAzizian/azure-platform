@@ -78,6 +78,18 @@ resource "azurerm_network_security_group" "nodes" {
     destination_application_security_group_ids = [azurerm_application_security_group.control.id]
     destination_port_range                     = "6443"
   }
+
+  security_rule {
+    name                         = "allow-web"
+    priority                     = 120
+    direction                    = "Inbound"
+    access                       = "Allow"
+    protocol                     = "Tcp"
+    source_address_prefix        = "Internet"
+    source_port_range            = "*"
+    destination_address_prefixes = ["10.0.1.4", "10.0.1.6"]
+    destination_port_range       = "30080"
+  }
 }
 
 resource "azurerm_subnet_network_security_group_association" "nodes" {
