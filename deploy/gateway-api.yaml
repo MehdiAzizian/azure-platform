@@ -1,0 +1,32 @@
+# Turns on the Gateway in Calico, with the settings below
+apiVersion: operator.tigera.io/v1
+kind: GatewayAPI
+metadata:
+  name: default
+spec:
+  gatewayClasses:
+    - name: tigera-gateway-class
+      envoyProxyRef:
+        name: gateway-settings
+        namespace: default
+---
+# Settings: open the Gateway on port 30080 of every VM (the Load Balancer sends visitors there)
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyProxy
+metadata:
+  name: gateway-settings
+  namespace: default
+spec:
+  provider:
+    type: Kubernetes
+    kubernetes:
+      envoyService:
+        type: NodePort
+        externalTrafficPolicy: Cluster # any VM can answer, also one without an Envoy pod
+        patch:
+          type: StrategicMerge
+          value:
+            spec:
+              ports:
+                - port: 80
+                  nodePort: 30080

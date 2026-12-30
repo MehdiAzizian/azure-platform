@@ -1,0 +1,11 @@
+# The Gateway: listens for web traffic, then the HTTPRoutes decide where it goes
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: main
+spec:
+  gatewayClassName: tigera-gateway-class # Envoy, installed by Calico
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
