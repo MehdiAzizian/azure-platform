@@ -88,7 +88,7 @@ resource "azurerm_network_security_group" "nodes" {
     source_address_prefix        = "Internet"
     source_port_range            = "*"
     destination_address_prefixes = ["10.0.1.4", "10.0.1.6"]
-    destination_port_range       = "30080"
+    destination_port_ranges      = ["30080", "30443"] # http, https
   }
 }
 

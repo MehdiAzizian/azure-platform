@@ -10,7 +10,7 @@ spec:
         name: gateway-settings
         namespace: default
 ---
-# Settings: open the Gateway on port 30080 of every VM (the Load Balancer sends visitors there)
+# Settings: open the Gateway on ports 30080 (http) and 30443 (https) of every VM (the Load Balancer sends visitors there)
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy
 metadata:
@@ -30,3 +30,5 @@ spec:
               ports:
                 - port: 80
                   nodePort: 30080
+                - port: 443
+                  nodePort: 30443

@@ -3,9 +3,18 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
   name: main
+  annotations:
+    cert-manager.io/issuer: letsencrypt # cert-manager gets the certificate for the https listener
 spec:
   gatewayClassName: tigera-gateway-class # Envoy, installed by Calico
   listeners:
     - name: http
       protocol: HTTP
       port: 80
+    - name: https
+      protocol: HTTPS
+      port: 443
+      hostname: mahdi.swedencentral.cloudapp.azure.com
+      tls:
+        certificateRefs:
+          - name: mahdi-cert # cert-manager saves the certificate here

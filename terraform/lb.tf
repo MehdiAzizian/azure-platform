@@ -1,8 +1,9 @@
-# --- Load Balancer: internet :80 -> workers :30080 ---
+# --- Load Balancer: internet :80 -> workers :30080, :443 -> :30443 ---
 
 # The address visitors use
 resource "azurerm_public_ip" "lb" {
   name                = "pip-lb"
+  domain_name_label   = "mahdi"
   resource_group_name = azurerm_resource_group.platform.name
   location            = azurerm_resource_group.platform.location
   allocation_method   = "Static"
@@ -54,6 +55,25 @@ resource "azurerm_lb_rule" "http" {
   protocol                       = "Tcp"
   frontend_port                  = 80
   backend_port                   = 30080
+}
+
+# The same for https: front :443 -> workers :30443
+resource "azurerm_lb_probe" "https" {
+  name            = "probe-https"
+  loadbalancer_id = azurerm_lb.main.id
+  protocol        = "Tcp"
+  port            = 30443
+}
+
+resource "azurerm_lb_rule" "https" {
+  name                           = "https"
+  loadbalancer_id                = azurerm_lb.main.id
+  frontend_ip_configuration_name = "front"
+  backend_address_pool_ids       = [azurerm_lb_backend_address_pool.workers.id]
+  probe_id                       = azurerm_lb_probe.https.id
+  protocol                       = "Tcp"
+  frontend_port                  = 443
+  backend_port                   = 30443
 }
 
 output "lb_ip" {

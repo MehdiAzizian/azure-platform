@@ -1,0 +1,16 @@
+# Who gives us the HTTPS certificate: Let's Encrypt (free)
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: letsencrypt
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    privateKeySecretRef:
+      name: letsencrypt-account # our account key, cert-manager creates it
+    solvers:
+      # Prove the site is ours: show a code on the site, through our Gateway
+      - http01:
+          gatewayHTTPRoute:
+            parentRefs:
+              - name: main
