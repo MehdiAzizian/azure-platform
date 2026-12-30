@@ -34,7 +34,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 | 6.2 | Kernel settings + container runtime | ✅ |
 | 7 | **Azure Monitor for VMs** | ✅ |
 | 8 | **kubeadm cluster**: 1 control plane + 2 workers, Calico | ✅ |
-| 9 | **Traffic in**: Load Balancer → Gateway API → cert-manager → Azure DNS | ⬜ |
+| 9 | **Traffic in**: Load Balancer → Gateway API → cert-manager → Azure DNS | ✅ |
 | 10 | **Secrets**: Managed Identity → Key Vault → External Secrets | ⬜ |
 | 11 | **Kubernetes basics**: storage, HPA, dev + prod | ⬜ |
 | 12 | **CI**: Azure DevOps: test, build, Trivy, push to ACR | ⬜ |
@@ -131,3 +131,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 - Did: Kubernetes 1.37 cluster with kubeadm: 1 control plane and 2 workers, Calico network (VXLAN, because Azure blocks IP-in-IP). Tested with 2 nginx pods, one on each worker: network between nodes works, and a deleted pod was replaced automatically. Join tokens deleted.
 - Problem: Terraform wanted to remove the VM identity that the Azure Monitor agent needs (drift).
 - Fix: added the identity to the Terraform code.
+
+### 2026-12-30: Step 9
+- Did: opened the cluster to the internet with HTTPS. Azure Load Balancer (first in the Portal, then in Terraform), Gateway API with Envoy (installed by Calico), and a free Let's Encrypt certificate from cert-manager. HTTP visitors are redirected to HTTPS.
+- Name: free Azure DNS label on the public IP, no domain bought.
