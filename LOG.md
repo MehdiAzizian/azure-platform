@@ -35,7 +35,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 | 7 | **Azure Monitor for VMs** | ✅ |
 | 8 | **kubeadm cluster**: 1 control plane + 2 workers, Calico | ✅ |
 | 9 | **Traffic in**: Load Balancer → Gateway API → cert-manager → Azure DNS | ✅ |
-| 10 | **Secrets**: Managed Identity → Key Vault → External Secrets | ⬜ |
+| 10 | **Secrets**: Managed Identity → Key Vault → External Secrets | ✅ |
 | 11 | **Kubernetes basics**: storage, HPA, dev + prod | ⬜ |
 | 12 | **CI**: Azure DevOps: test, build, Trivy, push to ACR | ⬜ |
 | 13 | **CD**: Helm + Argo CD | ⬜ |
@@ -135,3 +135,7 @@ Status: ⬜ not started · 🟡 in progress · ✅ done
 ### 2026-12-30: Step 9
 - Did: opened the cluster to the internet with HTTPS. Azure Load Balancer (first in the Portal, then in Terraform), Gateway API with Envoy (installed by Calico), and a free Let's Encrypt certificate from cert-manager. HTTP visitors are redirected to HTTPS.
 - Name: free Azure DNS label on the public IP, no domain bought.
+
+### 2027-01-01: Step 10
+- Did: the database password is now in Azure Key Vault, not in Git. The workers read it with their Managed Identity, and External Secrets copies it into Kubernetes. Tested: a deleted secret was created again automatically.
+- Network: the Key Vault accepts only my subnet (service endpoint) and my IP. Also tested a private endpoint, then deleted it to save cost.
