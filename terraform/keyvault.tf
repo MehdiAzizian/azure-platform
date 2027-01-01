@@ -12,6 +12,14 @@ resource "azurerm_key_vault" "main" {
   sku_name                   = "standard"
   rbac_authorization_enabled = true # access with roles
   soft_delete_retention_days = 7    # a deleted box can be recovered for 7 days
+
+  # The list at the door: everyone is blocked, except my subnet and my Mac
+  network_acls {
+    default_action             = "Deny"
+    bypass                     = "AzureServices" # trusted Microsoft services may pass
+    virtual_network_subnet_ids = [azurerm_subnet.nodes.id]
+    ip_rules                   = ["${var.my_ip}/32"]
+  }
 }
 
 # Me: create, read and delete secrets
